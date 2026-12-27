@@ -9,6 +9,7 @@ import { useRouter } from '@/lib/router';
 import type { AppEntry, OwnerProfile } from '@/lib/types';
 import { Socials } from './Socials';
 import { Panel } from './ui';
+import { ViewableImage } from './ImageViewer';
 
 const LANG_COLORS = ['#3b82f6', '#f59e0b', '#10b981', '#ec4899', '#8b5cf6', '#06b6d4'];
 
@@ -67,8 +68,7 @@ export function AboutMe({ profile: u, apps }: { profile: OwnerProfile; apps: App
       <h2 className="about-title" style={{ marginBottom: 16 }}>About me</h2>
       <div className="portfolio-head">
         {u.avatarUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="avatar" src={u.avatarUrl} width={76} height={76} alt="" />
+          <ViewableImage className="avatar" src={u.avatarUrl} label={`${profileName(u)}'s photo`} width={76} height={76} />
         )}
         <div style={{ flex: 1, minWidth: 220, maxWidth: 560 }}>
           <div style={{ fontSize: 22, fontWeight: 800 }}>{profileName(u)}</div>

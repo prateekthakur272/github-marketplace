@@ -335,11 +335,37 @@ details.rel .body { padding: 0 12px 8px; }
 .shots { display: flex; gap: 12px; overflow-x: auto; scrollbar-width: thin; }
 .shot { position: relative; height: 280px; min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: var(--field); overflow: hidden; cursor: pointer; flex-shrink: 0; display: grid; place-items: center; padding: 0; }
 .shot img { height: 280px; display: block; }
-.viewer { position: relative; width: min(900px, 100vw - 48px); height: min(640px, 100vh - 48px); background: rgba(0, 0, 0, 0.87); border-radius: 28px; display: grid; place-items: center; padding: 24px; }
-.viewer img { max-width: 100%; max-height: 100%; object-fit: contain; }
-.v-btn { position: absolute; width: 48px; height: 48px; border: 0; border-radius: 50%; background: transparent; color: #fff; display: grid; place-items: center; }
-.v-btn:hover { background: rgba(255, 255, 255, 0.14); }
-.v-count { position: absolute; bottom: 10px; left: 0; right: 0; text-align: center; color: var(--muted); font-size: 12px; }
+
+/* image viewer: always dark, in both themes */
+.iv-trigger { display: block; flex-shrink: 0; padding: 0; border: 0; background: none; border-radius: 12px; cursor: zoom-in; }
+.iv-trigger:has(.avatar) { border-radius: 50%; }
+.iv-trigger img { display: block; }
+.iv { position: fixed; inset: 0; width: 100%; height: 100%; max-width: none; max-height: none; margin: 0; border: 0; padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left); background: rgba(5, 7, 10, 0.96); color: #fff; overflow: hidden; overscroll-behavior: contain; animation: fade 0.2s; }
+.iv[open] { display: flex; flex-direction: column; }
+.iv:focus-visible { outline: none; }
+.iv::backdrop { background: transparent; }
+.iv-bar { display: flex; align-items: center; gap: 4px; padding: 8px 10px; }
+.iv-count { flex: 1; padding-left: 8px; font-size: 13px; font-weight: 600; color: #cbd5e1; }
+.iv-btn { width: 44px; height: 44px; flex-shrink: 0; display: grid; place-items: center; padding: 0; border: 0; border-radius: 50%; background: transparent; color: #fff; }
+.iv-btn:hover:not(:disabled) { background: rgba(255, 255, 255, 0.14); }
+.iv-btn:disabled { opacity: 0.3; cursor: default; }
+.iv-zoom { min-width: 56px; height: 32px; border: 0; border-radius: 8px; background: rgba(255, 255, 255, 0.1); color: #fff; font-size: 12px; font-weight: 700; }
+.iv-main { position: relative; flex: 1; min-height: 0; }
+.iv-stage { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; overflow: hidden; touch-action: none; user-select: none; -webkit-user-select: none; }
+.iv-stage img { max-width: calc(100% - 24px); max-height: calc(100% - 16px); border-radius: 4px; cursor: zoom-in; transition: transform 0.18s, opacity 0.2s; }
+.iv-stage.zoomed img { cursor: grab; }
+.iv-stage.dragging img { transition: opacity 0.2s; }
+.iv-stage.zoomed.dragging img { cursor: grabbing; }
+.iv-load { position: absolute; top: calc(50% - 18px); left: calc(50% - 18px); }
+.iv-failed { display: flex; flex-direction: column; align-items: center; gap: 10px; color: #94a3b8; }
+.iv-nav { position: absolute; top: calc(50% - 22px); background: rgba(0, 0, 0, 0.55); }
+.iv-nav.prev { left: 12px; }
+.iv-nav.next { right: 12px; }
+.iv-thumbs { display: flex; justify-content: safe center; gap: 8px; padding: 10px 12px 14px; overflow-x: auto; }
+.iv-thumbs button { width: 52px; height: 52px; flex-shrink: 0; padding: 0; border: 2px solid transparent; border-radius: 10px; background: rgba(255, 255, 255, 0.08); overflow: hidden; opacity: 0.55; }
+.iv-thumbs button.on { border-color: #fff; opacity: 1; }
+.iv-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (max-width: 599px) { .iv-nav { display: none; } }
 
 /* footer + toast + skeleton */
 .footer { margin-top: 0; padding: 26px 0; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; color: var(--muted); font-size: 12.5px; }

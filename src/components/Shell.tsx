@@ -30,6 +30,7 @@ import { detectPlatform, formatCount, timeAgo } from '@/lib/format';
 import { activeKey, appUrl, homeUrl } from '@/lib/nav';
 import { PLATFORMS, PLATFORM_LABEL, type AppEntry, type Platform } from '@/lib/types';
 import { AppIcon, Panel, PLATFORM_ICON, ToastHost, useDownload } from './ui';
+import { ViewableImage } from './ImageViewer';
 
 interface Dest {
   key: string;
@@ -256,8 +257,7 @@ export function ProfileCard() {
     <Panel className="profile-card">
       <div style={{ display: 'flex', alignItems: 'center', gap: 12 }}>
         {u.avatarUrl && (
-          // eslint-disable-next-line @next/next/no-img-element
-          <img className="avatar" src={u.avatarUrl} width={52} height={52} alt="" />
+          <ViewableImage className="avatar" src={u.avatarUrl} label={`${profileName(u)}'s photo`} width={52} height={52} />
         )}
         <div style={{ minWidth: 0 }}>
           <div style={{ fontWeight: 700, fontSize: 15.5 }}>{profileName(u)}</div>

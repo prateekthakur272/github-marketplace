@@ -19,6 +19,7 @@ import { appUrl, homeUrl, platformFromQuery } from '@/lib/nav';
 import { useRouter, useSearchParams } from '@/lib/router';
 import { PLATFORM_LABEL, type AppEntry, type Platform } from '@/lib/types';
 import { BarChartCard } from './charts';
+import { ViewableImage } from './ImageViewer';
 import { ScreenshotGallery } from './ScreenshotGallery';
 import { AppRow, AssetRow, Btn, FilterPill, Panel, Spinner, Tabs, showToast, useDownload } from './ui';
 
@@ -157,7 +158,7 @@ function Detail({ app, all }: { app: AppEntry; all: AppEntry[] }) {
     ) : (
       <>
         {screenshots(app).length > 0 && (
-          <div style={{ marginBottom: 22 }}><ScreenshotGallery urls={screenshots(app)} /></div>
+          <div style={{ marginBottom: 22 }}><ScreenshotGallery urls={screenshots(app)} appName={displayName(app)} /></div>
         )}
         {info?.description && (
           <>
@@ -202,8 +203,7 @@ function Detail({ app, all }: { app: AppEntry; all: AppEntry[] }) {
       </nav>
 
       <div className="app-hero">
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img src={iconUrl(app)} alt="" width={92} height={92} onError={(e) => (e.currentTarget.style.visibility = 'hidden')} />
+        <ViewableImage src={iconUrl(app)} label={`${displayName(app)} icon`} width={92} height={92} />
         <div style={{ maxWidth: 560 }}>
           <div>
             <h1>{displayName(app)}</h1>
